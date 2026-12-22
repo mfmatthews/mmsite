@@ -1,6 +1,19 @@
-/* You can add global styles to this file, and also import other style files */
 @use '@angular/material' as mat;
+
 @import "@angular/material/prebuilt-themes/indigo-pink.css";
+
+// Breakpoint tokens - single source of truth (keep in sync with app.component.ts).
+$bp-mobile-max: 600px;
+$bp-tablet-max: 900px;
+
+@mixin mobile {
+  @media (max-width: $bp-mobile-max) { @content; }
+}
+@mixin tablet {
+  @media (min-width: $bp-mobile-max + 1px) and (max-width: $bp-tablet-max) { @content; }
+}
+
+/* You can add global styles to this file, and also import other style files */
 
 body {
 	background: #999C6A url(assets/images/background_tile.gif)  0 0 repeat-x;
@@ -115,17 +128,6 @@ body {
 	text-align: left;
 }
 
-.body_frame
-{
-	width: 100%;
-	text-align: left;
-    vertical-align: top;
-	clear: both;
-	background-color: #FFFFFF;
-	/* background: url('Images/nav_image.jpg') repeat-y center; */
-	
-}
-  
   A:active
 {
 	font-family : Verdana, Arial, Helvetica;
@@ -156,7 +158,25 @@ A:visited
 	color: #4A82C3;
 }
 
-@media (max-width: 600px) {
+
+// Tablet (601-900px): intermediate header sizing between mobile and desktop.
+@include tablet {
+  .headerimage {
+    height: 200px;
+  }
+
+  .mikeImage {
+    top: 90px;
+    width: 110px;
+    height: 110px;
+  }
+
+  .main_body_content {
+    font-size: 13px;
+  }
+}
+
+@include mobile {
   .headerimage {
     height: 140px;
     background-size: cover;
@@ -198,5 +218,9 @@ A:visited
 
   .main_body_header_title {
     font-size: 18px;
+  }
+
+  .main_body_content {
+    font-size: 13px;
   }
 }

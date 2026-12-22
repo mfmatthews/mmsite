@@ -8,6 +8,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatSliderModule } from '@angular/material/slider';
 import {MatMenuModule} from '@angular/material/menu';
+import { MatButtonModule } from '@angular/material/button';
 import { ContactComponent } from './contact/contact.component';
 import { MatSidenavModule } from "@angular/material/sidenav";
 import {MatIconModule} from '@angular/material/icon';
@@ -29,6 +30,7 @@ import { CapabilitiesComponent } from './capabilities/capabilities.component';
     MatSlideToggleModule,
     MatSliderModule,
     MatMenuModule,
+    MatButtonModule,
     MatSidenavModule,
     MatIconModule,
     MatListModule

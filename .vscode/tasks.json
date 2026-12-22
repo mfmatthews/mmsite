@@ -1,40 +1,44 @@
 {
-  // For more information, visit: https://go.microsoft.com/fwlink/?LinkId=733558
   "version": "2.0.0",
   "tasks": [
     {
+      "label": "free-port-4200",
+      "type": "shell",
+      "command": "kill -9 $(lsof -ti tcp:4200) 2>/dev/null || true",
+      "presentation": { "reveal": "silent", "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "npm: start",
       "type": "npm",
       "script": "start",
       "isBackground": true,
+      "dependsOn": ["free-port-4200"],
+      "dependsOrder": "sequence",
+      "options": { "cwd": "${workspaceFolder}" },
       "problemMatcher": {
         "owner": "typescript",
         "pattern": "$tsc",
         "background": {
           "activeOnStart": true,
-          "beginsPattern": {
-            "regexp": "(.*?)"
-          },
-          "endsPattern": {
-            "regexp": "bundle generation complete"
-          }
+          "beginsPattern": ".*",
+          "endsPattern": "bundle generation complete|Compiled successfully|Compilation complete|Watching for file changes|Local:"
         }
       }
     },
     {
+      "label": "npm: test",
       "type": "npm",
       "script": "test",
       "isBackground": true,
+      "options": { "cwd": "${workspaceFolder}" },
       "problemMatcher": {
         "owner": "typescript",
         "pattern": "$tsc",
         "background": {
           "activeOnStart": true,
-          "beginsPattern": {
-            "regexp": "(.*?)"
-          },
-          "endsPattern": {
-            "regexp": "bundle generation complete"
-          }
+          "beginsPattern": ".*",
+          "endsPattern": "bundle generation complete|Compiled successfully|Watching for file changes"
         }
       }
     }
